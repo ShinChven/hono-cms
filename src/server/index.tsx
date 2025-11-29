@@ -5,6 +5,7 @@ import React from 'react'
 import HomeApp from '../client/home/App'
 
 import api from './api'
+import { getAssets } from './utils'
 
 const app = new Hono()
 
@@ -14,7 +15,9 @@ app.route('/api', api)
 app.use('/assets/*', serveStatic({ root: './dist' }))
 
 // Console SPA
-app.get('/console/*', (c) => {
+app.get('/console/*', async (c) => {
+  const assets = await getAssets('src/client/console/index.html')
+  const cssLinks = assets.css.map((href: string) => `<link rel="stylesheet" href="${href}">`).join('\n')
   return c.html(`
     <!DOCTYPE html>
     <html lang="en">
@@ -22,7 +25,8 @@ app.get('/console/*', (c) => {
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>CMS Console</title>
-        <script type="module" src="/src/client/console/index.tsx"></script>
+        ${cssLinks}
+        <script type="module" src="${assets.script}"></script>
       </head>
       <body>
         <div id="root"></div>
@@ -37,6 +41,8 @@ app.get('/', async (c, next) => {
     return await next()
   }
   const html = renderToString(<HomeApp />)
+  const assets = await getAssets('src/client/home/index.tsx')
+  const cssLinks = assets.css.map(href => `<link rel="stylesheet" href="${href}">`).join('\n')
   return c.html(`
     <!DOCTYPE html>
     <html lang="en">
@@ -44,7 +50,8 @@ app.get('/', async (c, next) => {
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>CMS Home</title>
-        <script type="module" src="/src/client/home/index.tsx"></script>
+        ${cssLinks}
+        <script type="module" src="${assets.script}"></script>
       </head>
       <body>
         <div id="root">${html}</div>

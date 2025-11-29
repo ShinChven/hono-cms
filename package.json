@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "start": "node dist/server/index.js",
+    "build": "vite build && vite build --ssr src/server/entry.ts --outDir dist/server",
+    "start": "node dist/server/entry.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -26,6 +26,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@hono/node-server": "^1.19.6",
     "@hono/vite-dev-server": "^0.23.0",
     "antd": "^6.0.0",
     "better-sqlite3": "^12.5.0",
