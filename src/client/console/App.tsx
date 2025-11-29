@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
-import { Button, Form, Input, Layout, Menu, message, Card } from 'antd'
-import { UserOutlined, LockOutlined, DashboardOutlined, FileTextOutlined } from '@ant-design/icons'
+import { DashboardOutlined, FileTextOutlined, LockOutlined, UserOutlined } from '@ant-design/icons'
+import { Button, Card, Form, Input, Layout, Menu, message } from 'antd'
+import { useState } from 'react'
 
 const { Header, Content, Sider } = Layout
 
