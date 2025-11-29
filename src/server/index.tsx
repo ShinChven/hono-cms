@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { renderToString } from 'react-dom/server'
 import { serveStatic } from '@hono/node-server/serve-static' // or cloudflare
-import React from 'react'
+
 import HomeApp from '../client/home/App'
 
 import api from './api'
@@ -42,7 +42,7 @@ app.get('/', async (c, next) => {
   }
   const html = renderToString(<HomeApp />)
   const assets = await getAssets('src/client/home/index.tsx')
-  const cssLinks = assets.css.map(href => `<link rel="stylesheet" href="${href}">`).join('\n')
+  const cssLinks = assets.css.map((href: string) => `<link rel="stylesheet" href="${href}">`).join('\n')
   return c.html(`
     <!DOCTYPE html>
     <html lang="en">
